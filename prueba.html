@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba de Neurolingüística - 120 Preguntas</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f9fc;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+  }
+  .unit-title {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-top: 45px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .question-card {
+    background: #fdfdfd;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .difficulty-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .facil { background-color: #2ecc71; }
+  .intermedia { background-color: #f1c40f; color: #333; }
+  .dificil { background-color: #e74c3c; }
+  
+  .question-text {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  .options-list {
+    list-style: none;
+    padding: 0;
+  }
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #ecf0f1;
+    border: 2px solid #bdc3c7;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #d6eaf8;
+    border-color: #3498db;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .correct {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+    color: #155724 !important;
+    font-weight: bold;
+  }
+  .incorrect {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+    color: #721c24 !important;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    display: none;
+  }
+  .progress-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    padding: 10px;
+    z-index: 100;
+    border-bottom: 1px solid #ddd;
+    text-align: right;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="progress-header" id="score-board">Aciertos: 0 / 120</div>
+  <h1>Prueba de Neurolingüística</h1>
+  <p style="text-align: center;">Material de estudio para Ingeniería Civil Industrial - UFRO</p>
+  
+  <div id="quiz-content"></div>
+</div>
+
+<script>
+  // Estructura de datos: [Unidad, Dificultad, Pregunta, [Opciones], IndiceRespuestaCorrecta]
+  const quizData = [
+    // --- UNIDAD 1 ---
+    [1,1,"¿Qué estudia la neurolingüística? [1]",["A) Mecanismos neuronales del lenguaje","B) La evolución humana","C) La gramática pura","D) Las emociones primitivas"],0],
+    [1,1,"¿A qué cultura se atribuyen los primeros documentos (papiros) que relacionan pérdida del lenguaje con lesiones en la cabeza? [2]",["A) Romanos","B) Egipcios","C) Griegos","D) Mayas"],1],
+    [1,1,"¿Quién propuso la frenología? [2]",["A) Broca","B) Wernicke","C) Gall","D) Luria"],2],
+    [1,1,"¿Qué fascículo propuso Wernicke que conectaría el centro auditivo verbal con el área motora? [3]",["A) Longitudinal superior","B) Fascículo arqueado","C) Fascículo uncinado","D) Tracto óptico"],1],
+    [1,1,"A la pérdida de la facultad del lenguaje articulado descubierta por Broca en su paciente, él la denominó inicialmente: [4]",["A) Afasia","B) Afemia","C) Sordera verbal","D) Estereotipia"],1],
+    [1,1,"¿Quién propuso el modelo del Cerebro Triuno? [5]",["A) Jackson","B) Luria","C) MacLean","D) Geschwind"],2],
+    [1,1,"¿Qué tipo de afasia descubrió Karl Wernicke? [3]",["A) Afasia motora","B) Afasia sensorial","C) Afasia global","D) Afasia transcortical"],1],
+    [1,1,"¿En qué hemisferio localizó Paul Broca el centro del lenguaje tras estudiar al paciente 'Tan-Tan'? [4]",["A) Hemisferio derecho","B) Cerebelo","C) Bilateralmente","D) Hemisferio izquierdo"],3],
+    [1,1,"¿Cuántas áreas cerebrales distinguió Korbinian Brodmann en su mapa citoarquitectónico? [6]",["A) 10 áreas","B) 48 áreas","C) 52 áreas","D) 180 áreas"],2],
+    [1,1,"Según MacLean, el cerebro reptil (Complejo R) controla: [5]",["A) Instintos primitivos y reflejos básicos","B) Razonamiento y lenguaje","C) Emociones y apego","D) Regulación de vigilia"],0],
+    [1,2,"¿Qué modelo propuso Norman Geschwind en 1965, rescatando estudios previos? [7]",["A) Global","B) Neoconexionista","C) Localizacionista estricto","D) Cerebro Triuno"],1],
+    [1,2,"El modelo de John H. Jackson se basaba en una organización de las áreas cerebrales de forma: [8]",["A) Neoconexionista","B) Jerárquica en 3 niveles","C) Triuna","D) Asambleas celulares"],1],
+    [1,2,"¿Qué afirmaba Pierre Marie sobre las afasias? [6]",["A) Existen 7 tipos de afasia","B) Solo existe la afasia de Broca","C) No existen las afasias","D) Solo existe una forma única de afasia: la afasia de Wernicke"],3],
+    [1,2,"¿Dónde se localiza anatómicamente la tercera unidad funcional de Luria? [9]",["A) Lóbulo frontal","B) Lóbulo occipital","C) Lóbulo parietal","D) Tronco cerebral"],0],
+    [1,2,"¿Cuál es la función principal de la primera unidad de Luria? [9]",["A) Programar la actividad mental","B) Obtener y procesar información exterior","C) Regular el tono y el estado de vigilia","D) Integración multimodal"],2],
+    [1,2,"Según el modelo de Wernicke-Lichtheim, la lesión en la vía 3 causa: [10]",["A) Afasia motora transcortical","B) Afasia sensorial","C) Afasia motora","D) Afasia de conducción"],3],
+    [1,2,"Donald Hebb (1949) diluyó el concepto de localización estricta proponiendo: [11]",["A) La citoarquitectura funcional","B) Las asambleas neuronales","C) La poda sináptica masiva","D) El cerebro neomamífero"],1],
+    [1,2,"¿Cuál era la principal manifestación expresiva del paciente de Broca? [4]",["A) Expresión oral limitada a una palabra estereotipada 'tan'","B) Sordera verbal severa","C) Afasia fluida con jerga","D) Habla telegráfica extensa"],0],
+    [1,2,"El cerebro paleomamífero (sistema límbico) se encarga de: [5]",["A) El razonamiento y planificación","B) Las emociones, apego y memoria emocional","C) Los instintos primitivos","D) Las funciones motoras finas"],1],
+    [1,2,"Alexander Luria propuso que las funciones cerebrales superiores son el resultado de: [7, 9]",["A) Un centro único y localizado","B) Sistemas funcionales complejos e interconectados","C) Un cerebro evolutivo triuno","D) Conexiones puramente corticales sin subcorteza"],1],
+    [1,3,"¿Qué afasia predijo Wernicke que ocurriría si se lesionaban las vías de conexión sin dañar los centros motor y sensitivo? [10]",["A) Afasia global","B) Afasia de conducción","C) Sordera verbal","D) Afasia motora transcortical"],1],
+    [1,3,"La segunda unidad funcional de Luria obtiene, procesa y almacena información, y abarca los lóbulos: [9]",["A) Frontal y parietal","B) Cerebelo y tronco","C) Occipital, parietal y temporal","D) Solo el lóbulo temporal"],2],
+    [1,3,"¿Cuántas áreas corticales identificó el Human Connectome Project (Glasser et al. 2016)? [11]",["A) 52 áreas por hemisferio","B) 100 áreas en total","C) 180 áreas (97 nuevas y 83 previas)","D) 83 áreas nuevas"],2],
+    [1,3,"La citoarquitectura de Brodmann clasifica las áreas de la corteza basándose en: [6]",["A) Su función de irrigación vascular","B) La profundidad de los surcos cerebrales","C) Existencia de células nerviosas estructuralmente diferentes","D) Conexiones de sustancia blanca"],2],
+    [1,3,"¿Quién fue el primer científico en oponerse al localizacionismo basándose en el evolucionismo? [8]",["A) Paul Broca","B) Karl Wernicke","C) Alexander Luria","D) John Hughlings Jackson"],3],
+    [1,3,"Como contribución clínica, Pierre Marie sugirió que la evaluación de la afasia debe realizarse usando: [6]",["A) Estimulación magnética transcraneal","B) Mapeo citoarquitectónico","C) Pruebas de dificultad progresiva","D) Imágenes por resonancia magnética"],2],
+    [1,3,"En el Cerebro Triuno, el nivel neomamífero (neocórtex) es responsable de: [5]",["A) Instintos y reflejos básicos","B) Emociones y apego","C) Memoria emocional","D) Razonamiento, lenguaje y planificación"],3],
+    [1,3,"En el esquema de Wernicke-Lichtheim, la lesión en la zona número 6 corresponde a: [10]",["A) Afasia motora transcortical","B) Afasia sensorial transcortical","C) Afasia motora subcortical","D) Sordera verbal pura"],1],
+    [1,3,"En el esquema de Wernicke-Lichtheim, la vía 4 conecta: [10]",["A) Área conceptual con área de Broca","B) Audición con Wernicke","C) Wernicke con Broca","D) Broca con musculatura oral"],0],
+    [1,3,"¿Quién ideó el término 'afasia' en 1865 para reemplazar el término original de Broca? [4]",["A) Karl Wernicke","B) Pierre Marie","C) Armand Trousseau","D) Franz Joseph Gall"],2],
+
+    // --- UNIDAD 2 ---
+    [2,1,"¿Qué es el neurodesarrollo? [12]",["A) Solo el crecimiento del tamaño del cráneo","B) La secuencia ordenada de cambios que experimenta el sistema nervioso","C) El aprendizaje exclusivo de la lectoescritura","D) La muerte de neuronas en la adultez"],1],
+    [2,1,"¿Qué procesos principales ocurren en la primera semana de gestación? [13]",["A) Neurulación y formación de vesículas","B) Segmentación, formación del blastocisto e implantación","C) Formación del disco trilaminar","D) Mielinización"],1],
+    [2,1,"¿Qué capas conforman el disco embrionario trilaminar? [14]",["A) Ectodermo, mesodermo y endodermo","B) Epiblasto e hipoblasto","C) Trofoblasto y embrioblasto","D) Capa marginal, del manto y ventricular"],0],
+    [2,1,"La etapa de mórula se presenta durante el período: [13]",["A) Pre-embrionario (primera semana)","B) Fetal","C) De neurulación","D) De mielinización"],0],
+    [2,1,"Un teratógeno se define como: [15]",["A) Un gen recesivo benigno","B) Un período crítico de desarrollo rápido","C) Cualquier factor ambiental que produzca una anomalía permanente en el embrión/feto","D) Una célula precursora neural"],2],
+    [2,1,"¿Cuáles son las tres vesículas encefálicas primarias? [16]",["A) Médula, puente y cerebelo","B) Telencéfalo, Diencéfalo y Mielencéfalo","C) Prosencéfalo, Mesencéfalo y Rombencéfalo","D) Ectodermo, Mesodermo y Endodermo"],2],
+    [2,1,"¿A partir de qué momento se reconocen claramente las estructuras cerebrales en el feto? [16]",["A) Desde la fecundación","B) Al primer mes","C) A partir del tercer mes (12 semanas)","D) Al nacer"],2],
+    [2,1,"La etapa del desarrollo cerebral donde se eliminan neuronas y conexiones para aumentar la eficiencia es: [17, 18]",["A) Proliferación celular","B) Muerte celular y poda sináptica","C) Migración celular","D) Diferenciación celular"],1],
+    [2,1,"El sistema nervioso en su totalidad deriva de la capa germinal llamada: [14]",["A) Endodermo","B) Mesodermo","C) Ectodermo","D) Hipoblasto"],2],
+    [2,1,"La capa celular externa del blastocisto que formará estructuras placentarias se llama: [19]",["A) Epiblasto","B) Embrioblasto","C) Blastocele","D) Trofoblasto"],3],
+    [2,2,"El cierre del neuroporo anterior (craneal) ocurre aproximadamente en el día: [16]",["A) 12","B) 24","C) 32","D) 40"],1],
+    [2,2,"¿Qué estructuras adultas derivan de la vesícula secundaria telencéfalo? [16]",["A) Tálamo e hipotálamo","B) Cerebelo y puente","C) Corteza cerebral y cuerpo estriado","D) Médula oblongada"],2],
+    [2,2,"¿Qué vesículas secundarias derivan de la vesícula primaria rombencéfalo? [16]",["A) Metencéfalo y mielencéfalo","B) Telencéfalo y diencéfalo","C) Solo el mesencéfalo","D) Prosencéfalo inferior"],0],
+    [2,2,"¿Qué es exactamente el blastocele? [19]",["A) Una célula de la mórula","B) La cavidad interna llena de líquido del blastocisto","C) El precursor del sistema nervioso central","D) La membrana exterior protectora"],1],
+    [2,2,"La gastrulación, que inicia en la tercera semana, se caracteriza por la formación de: [14]",["A) Las vesículas cerebrales","B) El tubo neural cerrado","C) El disco germinativo trilaminar y la línea primitiva","D) El blastocisto"],2],
+    [2,2,"Embriológicamente, el cerebelo y el puente derivan del: [16]",["A) Mielencéfalo","B) Mesencéfalo","C) Metencéfalo","D) Diencéfalo"],2],
+    [2,2,"En el proceso de migración y laminación cortical, la primera onda de neuronas forma la: [20]",["A) Capa VI (más profunda)","B) Capa I (más externa)","C) Capa III","D) Capa ependimaria"],0],
+    [2,2,"La etapa de migración celular en la corteza cerebral ocurre principalmente entre: [20]",["A) Las primeras 3 semanas","B) El 1er y 5to mes de gestación","C) El 7mo y 9no mes de gestación","D) Después del nacimiento"],1],
+    [2,2,"Durante la diferenciación celular, la pared del tubo neural se estratifica en estas tres capas: [20]",["A) Piamadre, aracnoides, duramadre","B) Alar, basal, techo","C) Ectodermo, mesodermo, endodermo","D) Ventricular, del manto y marginal"],3],
+    [2,2,"La sustancia blanca del sistema nervioso central maduro se origina a partir de la capa embrionaria: [20]",["A) Del manto","B) Marginal","C) Ventricular","D) Conducto central"],1],
+    [2,3,"En la diferenciación dorso-ventral de la médula, la placa alar forma elementos destinados a: [20]",["A) Funciones sensoriales (zona dorsal)","B) Funciones motoras (zona ventral)","C) Formar las meninges espinales","D) Producir líquido cefalorraquídeo"],0],
+    [2,3,"El acueducto cerebral, que conecta ventrículos en el cerebro maduro, deriva de la cavidad: [15]",["A) Diocele","B) Mielocele","C) Mesocele","D) Telocele lateral"],2],
+    [2,3,"La sustancia gris de la médula espinal deriva de la diferenciación de la capa: [20]",["A) Marginal","B) Ependimaria","C) Ventricular","D) Del manto"],3],
+    [2,3,"La médula oblongada (bulbo raquídeo) deriva embriológicamente de la vesícula: [16]",["A) Metencéfalo","B) Mielencéfalo","C) Mesencéfalo","D) Diencéfalo"],1],
+    [2,3,"Las vesículas secundarias llamadas diencéfalo y telencéfalo derivan directamente del: [16]",["A) Prosencéfalo","B) Rombencéfalo","C) Mesencéfalo","D) Tubo neural caudal"],0],
+    [2,3,"La exposición embrionaria a la talidomida se asocia clásicamente con la aparición de: [17]",["A) Labio y paladar hendido","B) Focomelia (defectos en extremidades)","C) Sordera congénita","D) Espina bífida abierta"],1],
+    [2,3,"Según la secuencia de desarrollo de cavidades ventriculares, el tercer ventrículo deriva del: [15]",["A) Telocele medial","B) Telocele lateral","C) Diocele","D) Metacele"],0],
+    [2,3,"Los ventrículos laterales del cerebro adulto derivan de la cavidad embrionaria conocida como: [15]",["A) Diocele","B) Mesocele","C) Metacele","D) Telocele lateral"],3],
+    [2,3,"Durante la etapa de segmentación del cigoto, la etapa de cuatro células ocurre aproximadamente a las: [13]",["A) 12 a 24 horas","B) 30 horas","C) 40 horas","D) 3 días"],2],
+    [2,3,"Durante la tercera semana, ¿qué estructuras se forman alrededor de la notocorda? [14]",["A) El tubo neural y vesículas cerebrales","B) El corazón primitivo","C) La columna vertebral y el núcleo pulposo","D) El sistema digestivo"],2],
+
+    // --- UNIDAD 3 ---
+    [3,1,"¿Qué son fundamentalmente las Funciones Ejecutivas (FE)? [21]",["A) Reflejos motores innatos","B) Procesos para regular conducta, tomar decisiones y planificar","C) Habilidades estrictamente auditivas","D) Capacidades exclusivas para la lectura"],1],
+    [3,1,"¿Cómo se define la Teoría de la Mente (ToM)? [22]",["A) La habilidad de memorizar múltiples objetos","B) La inteligencia lógica y matemática abstracta","C) La capacidad de atribuir estados mentales a otros y a uno mismo","D) La rapidez de procesamiento visual"],2],
+    [3,1,"Según la teoría del desarrollo cognitivo de Piaget, la etapa que abarca desde el nacimiento hasta los 2 años es la: [23]",["A) Sensoriomotora","B) Preoperacional","C) De operaciones concretas","D) De operaciones formales"],0],
+    [3,1,"Típicamente, ¿entre qué edades comienza a desarrollarse de forma evidente la Teoría de la Mente (ToM)? [22]",["A) Entre los 0 y 12 meses","B) Entre los 3 y 5 años","C) En la pubertad","D) En la adultez temprana"],1],
+    [3,1,"La famosa prueba psicológica de 'Sally y Anne' se utiliza principalmente para evaluar: [24, 25]",["A) El control inhibitorio","B) La memoria de trabajo espacial","C) La comprensión de creencias falsas (ToM)","D) La velocidad de procesamiento"],2],
+    [3,1,"¿Cuál de las siguientes es un componente fundamental de las Funciones Ejecutivas? [21]",["A) La permanencia del objeto","B) La memoria de trabajo","C) La sonrisa social","D) El balbuceo canónico"],1],
+    [3,1,"Según Hockett, la 'dualidad de estructuras' como característica del lenguaje humano se refiere a: [26]",["A) Poder hablar del pasado y del futuro","B) Articulación de sonidos sin sentido (fonemas) que forman unidades con sentido (morfemas)","C) La capacidad de mentir y decir la verdad","D) La comunicación oral y gestual simultánea"],1],
+    [3,1,"El modelo que defiende que el lenguaje es un instinto biológico codificado genéticamente (Innatismo) fue propuesto por: [27]",["A) B.F. Skinner","B) Jean Piaget","C) Noam Chomsky","D) Eric Lenneberg"],2],
+    [3,1,"El conductismo (Skinner) postula que el lenguaje se adquiere principalmente mediante: [27]",["A) Una Gramática Universal innata","B) Un salto evolutivo rápido","C) Un mecanismo de ensayo-error y refuerzo social","D) El crecimiento espontáneo de la corteza"],2],
+    [3,1,"El concepto de 'Período Crítico' de Eric Lenneberg sugiere que: [28]",["A) El lenguaje solo se puede aprender en la vida adulta","B) Existe una ventana biológica para adquirir lenguaje fácilmente (hasta los ~10 años)","C) El hemisferio derecho asume el lenguaje después de los 15 años","D) Las lenguas maternas no tienen periodo crítico"],1],
+    [3,2,"Anatómicamente, las bases del control inhibitorio involucran principalmente redes que incluyen: [29]",["A) El cerebelo y bulbo raquídeo","B) La corteza prefrontal dorsolateral y orbitofrontal","C) Exclusivamente el lóbulo occipital","D) La médula espinal espinocerebelosa"],1],
+    [3,2,"La flexibilidad cognitiva se define como la función ejecutiva que permite: [30]",["A) Retener números a corto plazo","B) Suprimir instintos básicos automáticos","C) Cambiar la perspectiva para adaptarse a nuevas demandas o prioridades","D) Aumentar la velocidad de habla"],2],
+    [3,2,"El inicio del desarrollo de la memoria de trabajo se observa típicamente en el rango de: [31]",["A) 0 a 3 meses","B) 7 a 12 meses","C) 3 a 5 años","D) 7 a 10 años"],1],
+    [3,2,"La 'semanticidad', una característica universal del lenguaje descrita por Hockett, implica: [32]",["A) Usar el lenguaje para reflexionar sobre el lenguaje","B) Crear infinitas oraciones nuevas","C) La relación representativa entre una señal y la información del mundo real","D) Poder comunicarse en la oscuridad"],2],
+    [3,2,"En la etapa preoperacional de Piaget (2-7 años) ocurre un hito fundamental para el lenguaje, que es: [23]",["A) El pensamiento hipotético-deductivo","B) La comprensión de la conservación de la materia","C) El uso de símbolos y la aparición de los juegos de simulación","D) Los reflejos de succión y prensión"],2],
+    [3,2,"Hacia los 4 años, los niños alcanzan un hito clave de la Teoría de la Mente consistente en: [25]",["A) Entender creencias falsas de primer orden","B) Entender creencias falsas de segundo orden ('él cree que ella cree')","C) Comprender el sarcasmo y la ironía compleja","D) Realizar cálculos formales abstractos"],0],
+    [3,2,"El test conocido como la 'Torre de Londres' es utilizado típicamente para evaluar: [33]",["A) La fluidez verbal","B) La resolución de problemas y planificación estratégica","C) El control de impulsos motores","D) La memoria episódica a largo plazo"],1],
+    [3,2,"Aproximadamente a los 3 años, un hito de la ToM es que el niño comprende la relación entre percepción y conocimiento, lo que significa que: [25]",["A) Sabe que si alguien no vio algo, no lo sabe","B) Logra engañar intencionalmente con alta precisión","C) Entiende mentiras piadosas","D) Sabe que las emociones no siempre coinciden con la expresión facial"],0],
+    [3,2,"El modelo conductista de Skinner describe la velocidad de adquisición del lenguaje como: [34]",["A) Rápida y espontánea gracias a un dispositivo innato","B) Lenta, progresiva y guiada por imitación","C) Inmediata tras un salto evolutivo biológico","D) Inalterable frente a factores ambientales"],1],
+    [3,2,"El control atencional, específicamente la atención selectiva, alcanza un nivel funcional similar al adulto alrededor de los: [35]",["A) 1 a 2 años","B) 3 a 4 años","C) 6 a 7 años","D) 12 a 15 años"],2],
+    [3,3,"En el desarrollo de la ToM, la comprensión de creencias falsas de segundo orden (ej. 'Juan piensa que María cree...') emerge entre los: [25]",["A) 3 y 4 años","B) 5 y 6 años","C) 8 y 10 años","D) 12 a 15 años"],2],
+    [3,3,"De acuerdo con los postulados de Hockett, las características del lenguaje que son exclusivas y únicas de la especie humana son: [26]",["A) Canal vocal-auditivo y semanticidad","B) Dualidad de estructuras, falsedad y reflexividad","C) Especialización y productividad","D) Transmisión cultural y desplazamiento"],1],
+    [3,3,"Neurológicamente, la flexibilidad cognitiva es una función superior que requiere la demanda simultánea de: [36]",["A) Planificación motora y atención sostenida","B) Memoria episódica y fluidez verbal","C) Memoria de trabajo y control inhibitorio","D) Reconocimiento facial y percepción de profundidad"],2],
+    [3,3,"La cognición social es un constructor complejo que agrupa percepción social, ToM, procesamiento emocional, conocimiento social y: [24]",["A) Velocidad de procesamiento","B) Flexibilidad cognitiva","C) Control inhibitorio motor","D) Sesgo atribucional"],3],
+    [3,3,"La 'autorregulación', conceptualizada por Hofmann et al. (2012), se define específicamente como: [37]",["A) El cambio constante entre dos tareas irrelevantes","B) El comportamiento dirigido a un objetivo que permite anular impulsos prepotentes no deseados","C) El mantenimiento de secuencias de dígitos inversos","D) La comprensión del sarcasmo"],1],
+    [3,3,"Una creencia falsa de segundo orden evalúa que el niño entienda: [25]",["A) Que un objeto no está en su lugar original","B) Que una persona pueda fingir una emoción","C) La creencia que tiene una persona sobre la creencia que tiene otra persona","D) El uso figurado de una metáfora abstracta"],2],
+    [3,3,"Según la teoría del desarrollo de Piaget, las respuestas de 'conservación' (ej. saber que la cantidad de agua es la misma en un vaso distinto) se consolidan en la etapa: [23, 38]",["A) Sensoriomotora","B) Preoperacional","C) De operaciones concretas (7-11 años)","D) Operacional formal"],2],
+    [3,3,"Entre los 3 y 5 años, los niños no solo inhiben respuestas, sino que aprenden un aspecto crucial de la inhibición, el cual es: [30]",["A) Inhibir reflejos espinales","B) Reconocer fallos en su propia inhibición, incrementando su automaticidad","C) Planificar rutas de 10 pasos abstractos","D) Acelerar el procesamiento visual estático"],1],
+    [3,3,"¿Cuál de las siguientes es una prueba clásica utilizada en la evaluación neuropsicológica del control inhibitorio en la infancia? [39]",["A) Test de retención de Dígitos directos","B) Prueba de Sally-Anne","C) Tarea de Stroop infantil o Go/No-Go","D) Torre de Londres"],2],
+    [3,3,"El enfoque innatista de Chomsky argumenta que la emergencia evolutiva del lenguaje en la especie humana se debió a: [27]",["A) Una lenta acumulación de pequeños cambios a través de milenios","B) El desarrollo de herramientas agrícolas de piedra","C) Un salto evolutivo rápido y repentino basado en una capacidad cognitiva innata","D) La imitación exclusiva del entorno acústico natural"],2],
+
+    // --- UNIDAD 4 ---
+    [4,1,"¿Qué es la 'Intersubjetividad' en el desarrollo prelingüístico? [40]",["A) El llanto reflejo del recién nacido","B) Compartir atención, emociones e intenciones con otra persona","C) El desarrollo de la musculatura fonatoria","D) La emisión de las primeras holofrases"],1],
+    [4,1,"El reconocimiento del propio nombre es un hito de la comprensión que ocurre típicamente a los: [41]",["A) 1 a 2 meses","B) 4 a 5 meses","C) 7.5 meses","D) 15 meses"],2],
+    [4,1,"A nivel de forma en la etapa prelingüística, entre los 0 y 3 meses se observa típicamente: [42]",["A) Balbuceo canónico repetitivo","B) Vocalizaciones de jerga expresiva","C) Uso de primeras palabras","D) Gorjeo y llanto reflejo"],3],
+    [4,1,"El balbuceo reduplicativo (o canónico), como la repetición 'mamama' o 'papapa', suele iniciar a los: [43, 44]",["A) 1 a 2 meses","B) 3 meses","C) 6 a 9 meses","D) 12 a 18 meses"],2],
+    [4,1,"El fenómeno semántico conocido como la 'explosión del vocabulario' (llegar a las primeras 50 palabras) ocurre típicamente alrededor de los: [45]",["A) 6 a 9 meses","B) 10 a 12 meses","C) 18 a 24 meses","D) 3 a 4 años"],2],
+    [4,1,"La capacidad de usar el pulgar y el índice juntos (prensión en pinza) es un hito clave del desarrollo: [46]",["A) Perceptivo visual","B) Motor grueso","C) Motor fino","D) Lingüístico sintáctico"],2],
+    [4,1,"¿A qué edad se espera típicamente que un niño alcance el hito motor grueso de caminar y correr bien? [47]",["A) A los 6 meses","B) Alrededor de los 2 años","C) A los 4 años","D) A los 5 años"],1],
+    [4,1,"La aparición del llanto diferenciado y las primeras vocales ocurre entre los: [42]",["A) 0 y 1 mes","B) 3 y 6 meses","C) 9 y 12 meses","D) 18 y 24 meses"],1],
+    [4,1,"Relacionado a los precursores, ¿cuándo se consolida el 'juego simbólico' (sustituir objetos por imaginarios)? [23, 48, 49]",["A) 0 a 6 meses","B) 8 a 10 meses","C) A partir de los 24 meses (etapa preoperacional)","D) A los 10 años"],2],
+    [4,1,"El 'habla telegráfica' (frases simples sin conectores), que corresponde al PLE 2.1-2.9, es característica en la edad de: [50]",["A) 6 a 12 meses","B) 12 a 18 meses","C) 2 a 3 años","D) 5 a 6 años"],2],
+    [4,2,"El balbuceo no reduplicativo (cadena silábica corta donde cambia la consonante) y la jerga se presentan en la ventana de: [43, 44]",["A) 3 a 6 meses","B) 6 a 9 meses","C) 9 a 12 meses","D) 18 a 24 meses"],2],
+    [4,2,"En los precursores de uso (pragmática), a los 9-12 meses se espera la emergencia de: [51]",["A) Gorjeo y sonrisa social","B) Reparación compleja de quiebres comunicativos","C) Intención comunicativa, deixis, protoimperativos y protodeclarativos","D) Narrativa de eventos pasados"],2],
+    [4,2,"La 'permanencia de objeto', un precursor de contenido cognitivo vital para el lenguaje, se consolida alrededor de los: [43, 52]",["A) 0 a 3 meses","B) 6 a 9 meses","C) 18 a 24 meses","D) 3 a 4 años"],1],
+    [4,2,"El desarrollo firme de la conciencia metafonológica ocurre principalmente en la etapa: [53]",["A) Prelingüística (0-12 meses)","B) Presintáctica (12-18 meses)","C) Jerárquica inicial (2-3 años)","D) Escolar (6-12 años)"],3],
+    [4,2,"En la escala de desarrollo narrativo, el nivel 3 'aglutina secuencias de acciones' se observa típicamente: [54]",["A) A los 2 años exactos","B) Hasta los 3 años 11 meses","C) De los 5 a 6 años","D) A partir de los 7 años"],1],
+    [4,2,"A nivel fonológico, el afianzamiento generalizado de todos los fonemas se espera que concluya a los: [55]",["A) 2 a 3 años","B) 4 a 5 años","C) 6 a 7 años","D) 9 a 10 años"],2],
+    [4,2,"A los 3-6 meses, los precursores de contenido esperados en el infante incluyen: [42]",["A) Comprensión de preposiciones espaciales","B) Jerga y protoconversaciones complejas","C) Mirar con mayor interés rostros y comprender la prosodia de la voz","D) Reconocer y nombrar su propio cuerpo"],2],
+    [4,2,"Un 'protoimperativo' se define como una conducta donde el niño: [51, 56]",["A) Usa un objeto para llamar la atención del adulto","B) Usa al adulto como medio para conseguir un objeto deseado","C) Imita sonidos vocálicos del entorno","D) Comparte información solo por interés mutuo"],1],
+    [4,2,"Como hito del desarrollo motor fino, la capacidad de copiar líneas simples (horizontales y verticales) con un lápiz ocurre a los: [57]",["A) 9 a 12 meses","B) 12 a 16 meses","C) 18 a 24 meses","D) 4 a 5 años"],2],
+    [4,2,"A nivel morfosintáctico, la comprensión fluida de oraciones pasivas y el uso de estructuras gramaticales más complejas (subordinadas) se consolida en la etapa: [53]",["A) Sintáctica inicial (18-24 meses)","B) Jerárquica compleja (3-4 años)","C) Preescolar temprana (4-5 años)","D) Escolar (6 a 12 años)"],3],
+    [4,3,"Según la escala de desarrollo narrativo, alcanzar el Nivel 4 ('Agrupa en torno a un personaje') se espera: [54]",["A) Hasta los 3 años 11 meses","B) Entre los 4 y 5 años","C) Entre los 5 y 6 años","D) A los 7 años"],0],
+    [4,3,"Las emisiones de 2 elementos (palabra de clase cerrada + clase abierta) que marcan el PLE 2.0 lineal corresponden a la etapa: [58]",["A) Presintáctica (12-18 meses)","B) Sintáctica inicial (18-24 meses)","C) Jerárquica inicial (2-3 años)","D) Jerárquica compleja (3-4 años)"],1],
+    [4,3,"La etapa Jerárquica Inicial, caracterizada por un PLE 2.1 - 2.9 y estructuras S-V-S, ocurre en el rango de edad de: [50]",["A) 12 a 18 meses","B) 18 a 24 meses","C) 2 a 3 años","D) 4 a 5 años"],2],
+    [4,3,"En la etapa presintáctica (12-18 meses), los fonemas consonánticos que emergen de forma temprana en las primeras palabras suelen ser: [51]",["A) /r/, /rr/ y trabantes","B) /l/, /ñ/, /f/, /s/","C) /d/, /y/, /ch/","D) /p/, /t/, /k/, /m/"],3],
+    [4,3,"El Nivel 8 del desarrollo narrativo, descrito como 'Presentación incompleta y episodio completo', corresponde a la edad de: [59]",["A) 3 a 4 años","B) 4 años a 4 años 11 meses","C) 5 años a 5 años 11 meses","D) 6 a 7 años"],2],
+    [4,3,"En cuanto a las funciones pragmáticas (Halliday), en la etapa de 3 a 4 años se observa un predominio de la función: [60]",["A) Declarativa incipiente","B) Reguladora (y ampliación de la heurística)","C) Interaccional pura","D) Instrumental simple"],1],
+    [4,3,"Auditivamente, el lactante logra discriminar su lengua materna frente a otras lenguas extranjeras en la ventana de: [41]",["A) El nacimiento (0 días)","B) 4 a 5 meses","C) 9 a 12 meses","D) 18 a 24 meses"],1],
+    [4,3,"A nivel semántico, un hito que destaca específicamente en el desarrollo del lenguaje adolescente es: [61]",["A) La explosión del nombre (adquisición de 50 palabras)","B) El manejo de referentes témporo-espaciales simples","C) El aumento de léxico abstracto, lenguaje figurado y comprensión de metáforas","D) El uso de pronombres posesivos de primera persona"],2],
+    [4,3,"El manejo de referentes témporo-espaciales más complejos como 'ayer', 'mañana', días de la semana y nociones de 'derecha-izquierda' se consolida típicamente a los: [55]",["A) 2 a 3 años","B) 3 a 4 años","C) 4 a 5 años","D) 6 a 7 años"],3],
+    [4,3,"Dentro de los precursores de la intersubjetividad temprana, el término clínico 'Meshing' se refiere a: [62]",["A) La gesticulación deíctica del infante hacia un objeto lejano","B) La coordinación y el entrelazado rítmico conductual entre la madre y el infante, como en la alimentación","C) El llanto diferenciado según la necesidad de hambre o dolor","D) La imitación diferida de acciones complejas horas después de verlas"],1]
+  ];
+
+  // Configuración de títulos de unidades
+  const unitTitles = {
+    1: "Unidad 1: Fundamentos de Neurolingüística y Neuroanatomía",
+    2: "Unidad 2: Neurodesarrollo y Maduración Cerebral",
+    3: "Unidad 3: Infraestructura Neurocognitiva del Lenguaje (FE y ToM)",
+    4: "Unidad 4: Desarrollo Evolutivo del Lenguaje y sus Precursores"
+  };
+
+  const diffClasses = { 1: "facil", 2: "intermedia", 3: "dificil" };
+  const diffNames = { 1: "Fácil", 2: "Intermedia", 3: "Difícil" };
+
+  let correctCount = 0;
+
+  function initQuiz() {
+    const quizContent = document.getElementById("quiz-content");
+    let htmlBuilder = "";
+    let currentUnit = 0;
+
+    quizData.forEach((q, index) => {
+      const unit = q[0];
+      const diff = q[1];
+      const question = q[2];
+      const options = q[3];
+      const correctIdx = q[4];
+
+      if (unit !== currentUnit) {
+        htmlBuilder += `<h2 class="unit-title">${unitTitles[unit]}</h2>`;
+        currentUnit = unit;
+      }
+
+      htmlBuilder += `
+        <div class="question-card" id="qcard-${index}">
+          <div class="difficulty-badge ${diffClasses[diff]}">Dificultad: ${diffNames[diff]}</div>
+          <div class="question-text">${index + 1}. ${question}</div>
+          <ul class="options-list">
+            ${options.map((opt, i) => `
+              <li>
+                <button class="option-btn" onclick="checkAnswer(${index}, ${i}, ${correctIdx}, this)">${opt}</button>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="feedback" id="fb-${index}"></div>
+        </div>
+      `;
+    });
+
+    quizContent.innerHTML = htmlBuilder;
+  }
+
+  function checkAnswer(qIndex, selectedIndex, correctIndex, btnElement) {
+    const card = document.getElementById(`qcard-${qIndex}`);
+    const buttons = card.querySelectorAll('.option-btn');
+    const feedback = document.getElementById(`fb-${qIndex}`);
+    
+    // Deshabilitar botones
+    buttons.forEach(btn => btn.disabled = true);
+
+    if (selectedIndex === correctIndex) {
+      btnElement.classList.add("correct");
+      feedback.style.color = "#28a745";
+      feedback.innerText = "¡Correcto!";
+      correctCount++;
+    } else {
+      btnElement.classList.add("incorrect");
+      buttons[correctIndex].classList.add("correct");
+      feedback.style.color = "#dc3545";
+      feedback.innerText = "Incorrecto. La respuesta correcta era la marcada en verde.";
+    }
+    
+    feedback.style.display = "block";
+    document.getElementById("score-board").innerText = `Aciertos: ${correctCount} / ${quizData.length}`;
+  }
+
+  // Lanzar el quiz
+  window.onload = initQuiz;
+</script>
+
+</body>
+</html>
